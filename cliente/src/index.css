@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/*
+  COLORES DE LA MARCA
+  Para adaptar el sistema a cada peluquería, cambiá solo estos valores.
+  "marca" es el color principal (hoy: azul eléctrico) y "tinta" el fondo oscuro del menú.
+  Tip: generá la escala de un color en https://uicolors.app
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --color-marca-50: #eef3ff;
+  --color-marca-100: #dae4ff;
+  --color-marca-200: #bdd0ff;
+  --color-marca-300: #90b1ff;
+  --color-marca-400: #5c86ff;
+  --color-marca-500: #1f51ff;
+  --color-marca-600: #0a3cf5;
+  --color-marca-700: #0a2ed1;
+  --color-marca-800: #1029a8;
+  --color-marca-900: #142a84;
+  --color-marca-950: #0f1a50;
+
+  --color-tinta: #070b1a;
+  --color-tinta-claro: #10172e;
+}
+
+body {
+  @apply bg-slate-100 text-slate-800 antialiased;
+}
+
+/* Clases reutilizables (se usan como cualquier clase de Tailwind) */
+@utility tarjeta {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+}
+@utility boton {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility boton-principal {
+  @apply boton bg-marca-500 text-white shadow-[0_6px_20px_-6px] shadow-marca-500/60 hover:bg-marca-600;
+}
+@utility boton-suave {
+  @apply boton border border-slate-200 bg-white text-slate-700 hover:border-marca-300 hover:text-marca-700;
+}
+@utility boton-peligro {
+  @apply boton border border-red-200 bg-white text-red-600 hover:bg-red-50;
+}
+@utility campo {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition
+    placeholder:text-slate-400 focus:border-marca-500 focus:ring-4 focus:ring-marca-500/15;
+}
+@utility etiqueta {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+}
+
+.numeros {
+  font-variant-numeric: tabular-nums;
+}
